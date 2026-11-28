@@ -91,6 +91,27 @@ a { color: inherit; }
   text-shadow: 0 1px 1px rgba(50, 60, 35, .55), 0 0 6px rgba(50, 60, 35, .25);
 }
 .seal-text small { font-size: .55em; letter-spacing: .2em; margin-bottom: .2em; }
+/* "AH" monogram: script capitals, the H tucked against the A */
+.seal-mono {
+  flex-direction: row; top: 30%; bottom: 28%;
+  font-family: var(--f-script); font-weight: 400; text-transform: none; letter-spacing: 0;
+  font-size: 25cqw; line-height: 1;
+  color: #fbf1d8;
+  /* thin script strokes: a tight dark outline plus soft glow keeps them crisp on the sage wax */
+  text-shadow: 0 0 1px rgba(40, 50, 28, .9), 0 1px 1px rgba(40, 50, 28, .7), 0 0 8px rgba(40, 50, 28, .35);
+  -webkit-text-stroke: .3px #fbf1d8;
+}
+.seal-mono span + span { margin-left: -.2em; }
+/* the script H's tail makes the pair look right-heavy: shift the ink to the true centre */
+.seal-mono { translate: -3.5cqw 3cqw; }
+.tap-hint {
+  margin-top: 6px;
+  font-family: var(--f-caps); font-size: 13px; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--ink); opacity: .85;
+  text-shadow: 0 0 8px rgba(255, 250, 238, .9);
+  animation: hint 2.2s ease-in-out infinite;
+}
+@keyframes hint { 50% { opacity: .45; } }
 .envelope-for {
   margin-top: 18px;
   font-family: var(--f-script); font-size: min(11vw, 48px); color: var(--ink);
@@ -128,7 +149,7 @@ section + section, #couples > section + section, #events > section { border-top:
   font-family: var(--f-caps); font-weight: 500; text-transform: uppercase;
   letter-spacing: .14em; color: var(--ink); font-size: 14px; line-height: 1.6;
 }
-.caps.small { font-size: 12.5px; color: var(--ink-faint); }
+.caps.small { font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
 .script { font-family: var(--f-script); font-weight: 400; color: var(--ink); line-height: 1.15; }
 .title { font-size: clamp(42px, 11.5vw, 52px); }
 .ar { font-family: var(--f-ar); color: var(--ink); line-height: 1.7; }
@@ -203,7 +224,9 @@ section + section, #couples > section + section, #events > section { border-top:
   position: absolute; left: 22%; right: 22%; top: 24%; bottom: 20%;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
-.name { font-size: clamp(44px, 13vw, 58px); line-height: 1.05; text-shadow: 0 0 10px var(--paper); }
+.name { font-size: clamp(44px, 13vw, 58px); line-height: 1.05; white-space: nowrap; text-shadow: 0 0 10px var(--paper); }
+/* "Dr." in the same script and colour as the name, a touch smaller so the name leads */
+.name-title { font-size: .7em; margin-right: .18em; }
 .parents { font-size: 14px; line-height: 1.3; text-wrap: balance;
   text-shadow: 0 0 3px var(--paper), 0 0 6px var(--paper), 0 0 10px var(--paper); color: var(--ink-soft); margin-top: 2px; }
 .amp { font-size: 40px; color: var(--gold); margin: 6px 0 -4px; }

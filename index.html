@@ -5,7 +5,7 @@
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Barkat-e-Nikah · The Memon Family</title>
-  <meta name="description" content="Afzal & Huda · Alisha & Husain. Barkat-e-Nikah, Saturday 2 January 2027, Mumbai. Tap to open your invitation." />
+  <meta name="description" content="Dr. Afzal & Dr. Huda · Dr. Alisha & Husain. You are warmly invited to the Barkat-e-Nikah. Tap to open your invitation." />
   <meta name="theme-color" content="#e3d5bb" />
   <meta name="color-scheme" content="only light" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
@@ -13,14 +13,19 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
   <!-- Link preview (WhatsApp, Facebook…). WhatsApp needs ABSOLUTE urls:
-       replace SITE_URL below with the real address once the site is hosted -->
+       replace SITE_URL (3 places) with the real address once the site is hosted.
+       The description leaves out the date on purpose: it's revealed by scratching. -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Memon Family" />
   <meta property="og:url" content="SITE_URL/" />
   <meta property="og:title" content="Barkat-e-Nikah · The Memon Family" />
-  <meta property="og:description" content="Afzal & Huda · Alisha & Husain. Saturday, 2 January 2027 · Mumbai. Tap to open your invitation." />
+  <meta property="og:description" content="Dr. Afzal & Dr. Huda · Dr. Alisha & Husain. You are warmly invited. Tap to open your invitation." />
   <meta property="og:image" content="SITE_URL/assets/preview.jpg" />
-  <meta property="og:image:width" content="1080" />
-  <meta property="og:image:height" content="1350" />
+  <meta property="og:image:secure_url" content="SITE_URL/assets/preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Barkat-e-Nikah invitation: Dr. Afzal and Dr. Huda, Dr. Alisha and Husain, from the Memon Family" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -67,9 +72,10 @@
     <div class="seal-area">
       <div class="seal">
         <img src="assets/seal.webp" alt="" width="560" height="548" />
-        <span class="seal-text"><small>Tap to</small><span>Open</span></span>
+        <span class="seal-text seal-mono" aria-hidden="true"><span>A</span><span>H</span></span>
       </div>
       <p class="envelope-for">Barkat-e-Nikah</p>
+      <p class="tap-hint">Tap to open</p>
     </div>
   </div>
 
@@ -103,8 +109,8 @@
     <!-- 4 & 5. Events with scratch-to-reveal dates (filled from CONFIG.events) -->
     <div id="events"></div>
 
-    <!-- 6. Countdown -->
-    <section class="panel">
+    <!-- 6. Countdown (moved by script.js to sit right after the Barkat-e-Nikah section) -->
+    <section class="panel sand" id="countdownSection">
       <h2 class="script title reveal">Counting Down to Qubool Hai</h2>
       <svg class="divider reveal" aria-hidden="true"><use href="#divider"/></svg>
       <div class="countdown reveal" id="countdown" role="timer" aria-live="off">

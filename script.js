@@ -6,12 +6,12 @@ const CONFIG = {
   ],
   couples: [
     {
-      first: { name: "Afzal", parents: "S/O Mr & Mrs Shabana Shakil Memon" },
-      second: { name: "Huda", parents: "D/O Mr & Mrs ____" }, // TODO: Huda's parents
+      first: { name: "Dr. Afzal", parents: "S/O Mr & Mrs Shabana Shakil Memon" },
+      second: { name: "Dr. Huda", parents: "D/O Mr & Mrs Asma Mohamm Saeed Memon" }, // TODO: Huda's parents
       line: "A Sunnah fulfilled, a blessed chapter unfolds.",
     },
     {
-      first: { name: "Alisha", parents: "D/O Mr & Mrs Shabana Shakil Memon" },
+      first: { name: "Dr. Alisha", parents: "D/O Mr & Mrs Shabana Shakil Memon" },
       second: { name: "Husain", parents: "S/O Mr & Mrs Khairunnisa Abdul Habib Thekiya" },
       line: "A moment of Qubool Hai, a lifetime of togetherness.",
     },
@@ -27,12 +27,10 @@ const CONFIG = {
       reveal: ["02", "Jan", "2027"],
       weekday: "Saturday",
       timeText: "7:00 PM onwards",
-      venue: "Baig Mohammad Hall",
+      venue: "Beg Mohammed Hall",
       city: "Mumbai",
-      mapUrl: "https://share.google/dLmMFAW1HQ3yvKJXS",
-      // Text for the embedded map. Left empty: Google's guess for "Baig Mohammad Hall,
-      // Mumbai" lands on a different hall. Put the hall's full address here to show the map.
-      mapQuery: "",
+      mapUrl: "https://maps.app.goo.gl/q1nJCDdmsGoCVp7Y9",
+      mapQuery: "Beg Mohammed Baug Hall, Mumbai",
     },
     {
       id: "walima",
@@ -47,14 +45,14 @@ const CONFIG = {
       venue: "Kutchi Memon Hall",
       city: "Mumbai",
       // TODO: replace with the hall's real Google Maps link
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Kutchi+Memon+Hall+Mumbai",
+      mapUrl: "https://maps.app.goo.gl/KcdU8iexD1jk7q219",
       mapQuery: "Kutchi Memon Hall, Mumbai",
     },
   ],
   closing:
     "Your esteemed presence will be our greatest joy. We humbly seek your duas and blessings as the couples begin their journey together ♡",
   family: "The Memon Family",
-  contacts: [{ name: "Shalik Memon", phone: "9272842324" }],
+  contacts: [{ name: "Shakil Memon", phone: "9272842324" }],
 };
 
 // ===== Small helpers =====
@@ -79,6 +77,26 @@ CONFIG.elders.forEach(({ name, relation }) => {
   eldersList.append(li);
 });
 
+// Titles like "Dr." are set small, in caps, so the script name keeps its size
+function setName(node, full) {
+  const m = full.match(/^((?:Dr|Mr|Mrs|Ms|Hafiz|Haji|Adv|Er)\.?)\s+(.*)$/i);
+  node.textContent = "";
+  if (m) node.append(el("span", "name-title", m[1]));
+  node.append(el("span", "name-text", m ? m[2] : full));
+}
+// Shrink a name only if it is still wider than the arch opening
+function fitNames() {
+  document.querySelectorAll(".couple .name").forEach((n) => {
+    n.style.fontSize = "";
+    const room = n.parentElement.clientWidth;
+    if (n.scrollWidth > room) {
+      n.style.fontSize = `${(parseFloat(getComputedStyle(n).fontSize) * room / n.scrollWidth) * 0.97}px`;
+    }
+  });
+}
+document.fonts.ready.then(fitNames);
+window.addEventListener("resize", fitNames);
+
 const couplesBox = $("#couples");
 CONFIG.couples.forEach((c, i) => {
   const s = el("section", i % 2 ? "couple sand" : "couple"); // ivory / sand alternate
@@ -100,9 +118,9 @@ CONFIG.couples.forEach((c, i) => {
     <p class="ar inshallah reveal" lang="ar" dir="rtl">إِنْ شَاءَ ٱللَّٰهُ</p>`;
   const [n1, n2] = s.querySelectorAll(".name");
   const [p1, p2] = s.querySelectorAll(".parents");
-  n1.textContent = c.first.name;
+  setName(n1, c.first.name);
   p1.textContent = c.first.parents;
-  n2.textContent = c.second.name;
+  setName(n2, c.second.name);
   p2.textContent = c.second.parents;
   $(".couple-line", s).textContent = c.line;
   couplesBox.append(s);
@@ -111,7 +129,7 @@ CONFIG.couples.forEach((c, i) => {
 const eventsBox = $("#events");
 CONFIG.events.forEach((ev) => {
   const d = new Date(ev.start);
-  const s = el("section", `panel event${ev.id === "walima" ? " sand" : ""}`);
+  const s = el("section", "panel event");
   s.id = ev.id;
   s.innerHTML = `
     <img class="corner tr" src="assets/floral-corner.webp" alt="" aria-hidden="true" loading="lazy" />
@@ -153,6 +171,9 @@ CONFIG.events.forEach((ev) => {
   s.dataset.weekday = ev.weekday;
   eventsBox.append(s);
 });
+
+// Countdown sits right after the Barkat-e-Nikah scratch section
+$("#nikah")?.after($("#countdownSection"));
 
 // Timeline
 const timeline = $("#timeline");
