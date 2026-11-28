@@ -30,7 +30,6 @@ const CONFIG = {
       venue: "Beg Mohammed Hall",
       city: "Mumbai",
       mapUrl: "https://maps.app.goo.gl/q1nJCDdmsGoCVp7Y9",
-      mapQuery: "Beg Mohammed Baug Hall, Mumbai",
     },
     {
       id: "walima",
@@ -44,9 +43,7 @@ const CONFIG = {
       timeText: "1:00 PM onwards",
       venue: "Kutchi Memon Hall",
       city: "Mumbai",
-      // TODO: replace with the hall's real Google Maps link
       mapUrl: "https://maps.app.goo.gl/KcdU8iexD1jk7q219",
-      mapQuery: "Kutchi Memon Hall, Mumbai",
     },
   ],
   closing:
@@ -188,7 +185,7 @@ CONFIG.events.forEach((ev) => {
   timeline.append(li);
 });
 
-// Venues (map embeds load only when scrolled near)
+// Venues: name + a button that opens the venue in Google Maps
 const venues = $("#venues");
 CONFIG.events.forEach((ev) => {
   const card = el("div", "venue reveal");
@@ -196,18 +193,10 @@ CONFIG.events.forEach((ev) => {
     <p class="caps small"></p>
     <h3 class="venue-name"></h3>
     <p class="venue-city"></p>
-    <div class="map-frame"><iframe title="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <a class="btn btn-ghost" target="_blank" rel="noopener">${icon("i-map")}Open in Google Maps</a>`;
   $(".caps", card).textContent = ev.title;
   $(".venue-name", card).textContent = ev.venue;
   $(".venue-city", card).textContent = ev.city;
-  const f = $("iframe", card);
-  if (ev.mapQuery) {
-    f.title = `Map: ${ev.venue}`;
-    f.src = `https://maps.google.com/maps?q=${encodeURIComponent(ev.mapQuery)}&z=15&output=embed`;
-  } else {
-    $(".map-frame", card).remove();
-  }
   $("a", card).href = ev.mapUrl;
   venues.append(card);
 });
