@@ -9,6 +9,7 @@ const CONFIG = {
       first: { name: "Dr. Afzal", parents: "S/O Mr & Mrs Shabana Shakil Memon" },
       second: { name: "Dr. Huda", parents: "D/O Mr & Mrs Asma Mohammad Saeed Memon" },
       line: "A Sunnah fulfilled, a blessed chapter unfolds.",
+      walima: true, // also shown on the Walima-only page (walima/index.html)
     },
     {
       first: { name: "Dr. Alisha", parents: "D/O Mr & Mrs Shabana Shakil Memon" },
@@ -63,6 +64,14 @@ const el = (tag, cls, text) => {
 const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
 const divider = () => '<svg class="divider reveal" aria-hidden="true"><use href="#divider"/></svg>';
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// ===== Which invite =====
+// index.html is the full invite (Nikah + Walima); walima/index.html is the Walima-only
+// invite. It sets <html data-mode="walima" data-assets="../assets/">.
+const MODE = document.documentElement.dataset.mode === "walima" ? "walima" : "full";
+const A = document.documentElement.dataset.assets || "assets/"; // asset folder, relative to the page
+const EVENTS = MODE === "walima" ? CONFIG.events.filter((ev) => ev.id === "walima") : CONFIG.events;
+const COUPLES = MODE === "walima" ? CONFIG.couples.filter((c) => c.walima) : CONFIG.couples;
+
 const dateLong = (d) =>
   d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 
@@ -95,14 +104,14 @@ document.fonts.ready.then(fitNames);
 window.addEventListener("resize", fitNames);
 
 const couplesBox = $("#couples");
-CONFIG.couples.forEach((c, i) => {
-  const s = el("section", i % 2 ? "couple sand" : "couple"); // ivory / sand alternate
+COUPLES.forEach((c, i) => {
+  const s = el("section", "couple");
   s.innerHTML = `
-    <img class="corner tl" src="assets/floral-corner.webp" alt="" aria-hidden="true" loading="lazy" />
-    <img class="corner br" src="assets/floral-corner.webp" alt="" aria-hidden="true" loading="lazy" />
+    <img class="corner tl" src="${A}floral-corner.webp" alt="" aria-hidden="true" loading="lazy" />
+    <img class="corner br" src="${A}floral-corner.webp" alt="" aria-hidden="true" loading="lazy" />
     <p class="caps small reveal">In the name of Allah, the Most Compassionate, the Most Merciful</p>
     <div class="arch reveal">
-      <img class="arch-img" src="assets/arch.webp" alt="" aria-hidden="true" loading="lazy" width="720" height="964" />
+      <img class="arch-img" src="${A}arch.webp" alt="" aria-hidden="true" loading="lazy" width="720" height="964" />
       <div class="arch-inner">
         <h2 class="script name"></h2>
         <p class="parents"></p>
@@ -124,12 +133,12 @@ CONFIG.couples.forEach((c, i) => {
 });
 
 const eventsBox = $("#events");
-CONFIG.events.forEach((ev) => {
+EVENTS.forEach((ev) => {
   const d = new Date(ev.start);
   const s = el("section", "panel event");
   s.id = ev.id;
   s.innerHTML = `
-    <img class="corner tr" src="assets/floral-corner.webp" alt="" aria-hidden="true" loading="lazy" />
+    <img class="corner tr" src="${A}floral-corner.webp" alt="" aria-hidden="true" loading="lazy" />
     <h2 class="script title reveal"></h2>
     ${divider()}
     <p class="intro reveal"></p>
@@ -169,12 +178,19 @@ CONFIG.events.forEach((ev) => {
   eventsBox.append(s);
 });
 
-// Countdown sits right after the Barkat-e-Nikah scratch section
-$("#nikah")?.after($("#countdownSection"));
+// Countdown sits right after the first event's scratch section
+// (Barkat-e-Nikah on the full invite, Barkat-e-Walima on the Walima-only page)
+$("#events").firstElementChild?.after($("#countdownSection"));
+if (MODE === "walima") $("#countdownSection .title").textContent = "Counting Down to the Walima";
+
+// Ivory and sand sections alternate down the page (Royal Grace style),
+// whichever sections this page has. The opening and closing scenes stay as they are.
+document.querySelectorAll("main section:not(.hero):not(.closing)")
+  .forEach((s, i) => s.classList.toggle("sand", i % 2 === 1));
 
 // Timeline
 const timeline = $("#timeline");
-CONFIG.events.forEach((ev) => {
+EVENTS.forEach((ev) => {
   const d = new Date(ev.start);
   const li = el("li", "reveal");
   li.innerHTML = `<p class="tl-date"></p><div class="tl-row"><span class="tl-time"></span><div><p class="tl-title"></p><p class="tl-place"></p></div></div>`;
@@ -187,7 +203,7 @@ CONFIG.events.forEach((ev) => {
 
 // Venues: name + a button that opens the venue in Google Maps
 const venues = $("#venues");
-CONFIG.events.forEach((ev) => {
+EVENTS.forEach((ev) => {
   const card = el("div", "venue reveal");
   card.innerHTML = `
     <p class="caps small"></p>
@@ -202,7 +218,10 @@ CONFIG.events.forEach((ev) => {
 });
 
 // Closing
-$("#closingMsg").textContent = CONFIG.closing;
+// One couple on the Walima page: "the couples begin their journey" -> "the couple begins…"
+$("#closingMsg").textContent = COUPLES.length === 1
+  ? CONFIG.closing.replace("the couples begin", "the couple begins")
+  : CONFIG.closing;
 $("#family").textContent = CONFIG.family;
 const PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
 const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43l-.76-1.83c-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1 2.56 11 11 0 0 0 4.24 3.74c1.58.68 2.2.74 2.99.62.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>';
@@ -298,7 +317,7 @@ function startPetals() {
   const count = window.innerWidth < 600 ? 7 : 12;
   for (let i = 0; i < count; i++) {
     const p = el("img", "petal");
-    p.src = `assets/petal-${(i % 6) + 1}.webp`;
+    p.src = `${A}petal-${(i % 6) + 1}.webp`;
     p.alt = "";
     const size = 14 + Math.random() * 16;
     p.style.cssText = `--x:${Math.random() * 100}vw;--drift:${(Math.random() * 30 - 15).toFixed(1)}vw;--size:${size.toFixed(0)}px;--dur:${(11 + Math.random() * 9).toFixed(1)}s;--delay:${(-Math.random() * 18).toFixed(1)}s;--spin:${Math.random() > 0.5 ? 1 : -1}`;
@@ -311,7 +330,7 @@ function startPetals() {
 // Touch handlers are registered as NON-passive and call preventDefault so a
 // horizontal swipe on the card can never become the browser's "back" gesture.
 const foil = new Image();
-foil.src = "assets/foil.jpg";
+foil.src = `${A}foil.jpg`;
 // Heart outline in a 100 x 92 box; the same shape is the CSS mask in style.css
 const HEART = new Path2D("M50 89C21 68 3 52 3 29 3 14 15 3 29 3c9 0 17 5 21 13 4-8 12-13 21-13 14 0 26 11 26 26 0 23-18 39-47 60Z");
 const hitCtx = document.createElement("canvas").getContext("2d");
@@ -427,7 +446,7 @@ function burst(anchor) {
   const r = anchor.getBoundingClientRect();
   for (let i = 0; i < 14; i++) {
     const p = el("img", "burst");
-    p.src = `assets/petal-${(i % 6) + 1}.webp`;
+    p.src = `${A}petal-${(i % 6) + 1}.webp`;
     p.alt = "";
     const a = (Math.PI * 2 * i) / 14, dist = 80 + Math.random() * 70;
     p.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;--tx:${Math.cos(a) * dist}px;--ty:${Math.sin(a) * dist - 40}px;--rot:${Math.random() * 360}deg`;
@@ -441,7 +460,7 @@ const cd = { d: $("#cd-d"), h: $("#cd-h"), m: $("#cd-m"), s: $("#cd-s") };
 const cdLabel = $("#countdownLabel");
 function tick() {
   const now = Date.now();
-  const next = CONFIG.events.find((ev) => new Date(ev.start).getTime() > now);
+  const next = EVENTS.find((ev) => new Date(ev.start).getTime() > now);
   if (!next) {
     $("#countdown").hidden = true;
     cdLabel.textContent = "Alhamdulillah. Thank you for celebrating with us.";
