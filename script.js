@@ -7,7 +7,7 @@ const CONFIG = {
   couples: [
     {
       first: { name: "Dr. Afzal", parents: "S/O Mr & Mrs Shabana Shakil Memon" },
-      second: { name: "Dr. Huda", parents: "D/O Mr & Mrs Asma Mohamm Saeed Memon" }, // TODO: Huda's parents
+      second: { name: "Dr. Huda", parents: "D/O Mr & Mrs Asma Mohammad Saeed Memon" },
       line: "A Sunnah fulfilled, a blessed chapter unfolds.",
     },
     {
